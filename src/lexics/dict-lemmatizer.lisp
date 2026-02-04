@@ -26,8 +26,8 @@
   ;; unkown word
   (unless (lookup @lemmatizer.words word)
     (return-from lemmatize word))
-  (let ((poss (pos-tags lemmatizer word) :test 'equalp))
-    (if-it (or (member pos poss)  ; the word is a known form for the requested POS
+  (let ((poss (pos-tags lemmatizer word)))
+    (if-it (or (member pos poss :test 'equalp)  ; the word is a known form for the requested POS
                (unless pos
                  ;; the word is in basic form and no specific POS is requested
                  (member-if ^(= 2 (length (princ-to-string (? % 0))))
